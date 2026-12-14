@@ -1,25 +1,25 @@
 # yo
 
-Mi forma de trabajar con agentes de IA (Claude Code, Codex, Cursor…), para llevarla a cualquier ordenador.
+How I work with AI agents (Claude Code, Codex, Cursor…), ready to take to any computer.
 
-## Instalar
+## Install
 
 ```bash
 npx skills add mnlt/yo -g
 ```
 
-Necesita Node. Elige el agente que haya en el ordenador. Luego, el primer mensaje: "usa yo" (o `/yo` en Claude Code).
+Needs Node. Pick the agent installed on that computer. Then, as the first message: "use yo" (or `/yo` in Claude Code).
 
-Sin Node: pide al agente "clona github.com/mnlt/yo y copia sus skills a tu carpeta de skills".
+Without Node: ask the agent to "clone github.com/mnlt/yo and copy its skills into your skills folder".
 
-## Qué hay
+## What's inside
 
-- `skills/yo`: el núcleo. Se invoca al empezar.
-- `skills/harness-review`: revisa cómo está construido un producto con IA.
-- `learnings.md`: el registro de fallos.
+- `skills/yo`: the core. Invoke it at the start.
+- `skills/harness-review`: reviews how an AI product is built.
+- `learnings.md`: the record of failures.
 
-## Rutina
+## Routine
 
-- Al terminar una sesión o una prueba: si algo falló, una línea en `learnings.md`.
-- Si una lección se repite dos veces: sube al núcleo como aviso.
-- Con cada modelo nuevo: borrar lo que ya no haga falta.
+- At the end of a session or a test: if something went wrong, add a line to `learnings.md`.
+- If a lesson repeats twice: it moves into the core as a warning.
+- With each new model: delete whatever is no longer needed.

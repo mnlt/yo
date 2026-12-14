@@ -1,6 +1,6 @@
 # Learnings
 
-Una línea por fallo real, mío o del agente. Formato: fecha · qué pasó · qué cambio.
-Si una lección se repite dos veces, sube a `skills/yo/SKILL.md` como aviso.
+One line per real failure, mine or the agent's. Format: date · what happened · what changes.
+If a lesson repeats twice, it moves to `skills/yo/SKILL.md` as a warning.
 
-<!-- 2026-12-14 · ejemplo de formato, bórralo · ... -->
+<!-- 2026-12-14 · format example, delete it · ... -->

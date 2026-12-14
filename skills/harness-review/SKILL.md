@@ -1,64 +1,64 @@
 ---
 name: harness-review
-description: Revisa cómo está construido un producto con IA (prompts, tools, feedback, memoria, evals) y señala qué está bien, qué es scaffolding que caduca y qué falta. Úsala al entrar en un repo que llama a un modelo.
+description: Reviews how an AI product is built (prompts, tools, feedback, memory, evals) and points out what is good, what is scaffolding that will expire, and what is missing. Use it when entering a repo that calls a model.
 ---
 
-# Revisión del harness de un producto con IA
+# Reviewing the harness of an AI product
 
-## Cuándo
+## When
 
-- Al empezar a trabajar en un repo que llama a un modelo de IA: SDKs de Anthropic, OpenAI u otros, prompts en archivos, `claude -p`, servidores MCP, agentes. Si lo detectas, ofrece la revisión en una línea antes de ponerte con la tarea. No la hagas sin que el usuario diga que sí, salvo que la haya pedido.
-- Cuando el usuario pida revisar cómo está construido un producto con IA.
+- When starting work in a repo that calls an AI model: Anthropic, OpenAI or other SDKs, prompts in files, `claude -p`, MCP servers, agents. If you detect it, offer the review in one line before starting the task. Don't run it unless the user says yes, or asked for it.
+- When the user asks to review how an AI product is built.
 
-## Idea de fondo
+## Core idea
 
-El harness es todo lo que rodea al modelo. Unas partes ganan valor con cada modelo nuevo (buenas tools, buen feedback, buen verifier, buenas instructions) y otras caducan (scaffolding: reglas y apaños para lo que el modelo aún no hace bien). Para cada pieza pregunta siempre: ¿quién controla esto, el harness o el modelo? Lo que el harness decide por el modelo suele ser scaffolding.
+The harness is everything around the model. Some parts gain value with each new model (good tools, good feedback, a good verifier, good instructions) and others expire (scaffolding: rules and workarounds for what the model can't do well yet). For each part, always ask: who controls this, the harness or the model? What the harness decides on the model's behalf is usually scaffolding.
 
-## Paso 1: explorar
+## Step 1: explore
 
-Localiza, con archivo y línea:
-- Los prompts y dónde se montan.
-- Cada llamada al modelo: qué modelo, qué esfuerzo, qué formato de salida.
-- Las tools o el formato de acciones que el modelo puede usar.
-- El código que lee y corrige las respuestas del modelo.
-- Los evals y tests, y si se pueden ejecutar.
-- La telemetría sobre lo que el usuario acepta, deshace o pide.
+Find, with file and line:
+- The prompts and where they are assembled.
+- Each model call: which model, which effort, which output format.
+- The tools or action format the model can use.
+- The code that reads and corrects the model's answers.
+- The evals and tests, and whether they can be run.
+- The telemetry on what users accept, undo or ask for.
 
-## Paso 2: revisar pieza por pieza
+## Step 2: review part by part
 
-Para cada fila, di qué hay, quién lo controla y un veredicto: bien, scaffolding, falta o no aplica.
+For each row, say what is there, who controls it, and a verdict: good, scaffolding, missing or not applicable.
 
-| Pieza | Qué mirar |
+| Part | What to look at |
 | --- | --- |
-| System prompt / instructions | ¿Da objetivo, contexto y qué cuenta como terminado, con principios en vez de recetas? |
-| Tools (action space) | ¿Puede el modelo hacer lo que la tarea exige? ¿Están descritas con claridad, con formato forzado si hace falta? |
-| Execution environment | ¿Dónde se ejecutan las acciones y vive el estado? ¿Se puede deshacer? |
-| Observations / feedback | ¿El modelo ve el resultado de lo que hace, o actúa a ciegas? |
-| Context engineering | ¿Quién decide qué entra en el contexto? ¿Hay heurísticas que eligen por el modelo? |
-| Memory | ¿Qué persiste entre turnos y sesiones, y quién decide qué se guarda? |
-| Guardrails / permissions | ¿Qué hace solo y qué necesita aprobación? ¿El criterio es la reversibilidad? |
-| Verifier / evaluator | ¿Alguien distinto del generador juzga el resultado dentro de la tarea, con criterios concretos? |
-| Agent loop / orchestration | ¿Hay ciclo de actuar, observar y corregir, o es una sola respuesta? |
-| Evals (fuera del harness) | ¿Miden lo que ve el usuario o solo el formato? ¿Cubren cada regla-parche? |
-| Reward / feedback signals | ¿Se captura lo que pasa en el mundo real, y alimenta los evals? |
+| System prompt / instructions | Does it give the goal, context and what counts as done, with principles rather than recipes? |
+| Tools (action space) | Can the model do what the task requires? Are they clearly described, with enforced output format where needed? |
+| Execution environment | Where do actions run and where does state live? Can things be undone? |
+| Observations / feedback | Does the model see the result of what it does, or does it act blind? |
+| Context engineering | Who decides what goes into the context? Are there heuristics choosing for the model? |
+| Memory | What persists between turns and sessions, and who decides what is kept? |
+| Guardrails / permissions | What does it do on its own and what needs approval? Is reversibility the criterion? |
+| Verifier / evaluator | Does someone other than the generator judge the result within the task, with concrete criteria? |
+| Agent loop / orchestration | Is there a loop of act, observe and correct, or is it a single answer? |
+| Evals (outside the harness) | Do they measure what the user sees or only the format? Do they cover each patch rule? |
+| Reward / feedback signals | Is what happens in the real world captured, and does it feed the evals? |
 
-## Paso 3: cazar el scaffolding
+## Step 3: hunt for scaffolding
 
-Señales típicas:
-- Código que corrige o completa salidas del modelo después de recibirlas.
-- Reparación de formato y reintentos por respuestas mal formadas.
-- Reglas sueltas en el prompt ligadas a un fallo concreto.
-- El harness eligiendo qué información ve el modelo con heurísticas.
-- Un modelo pequeño o con poco esfuerzo compensado con muchas reglas.
+Typical signs:
+- Code that corrects or completes the model's output after receiving it.
+- Format repair and retries for malformed answers.
+- Loose rules in the prompt tied to a specific failure.
+- The harness choosing what information the model sees, using heuristics.
+- A small model or low effort compensated with many rules.
 
-Para cada una, aplica dos pruebas: si el modelo fuera diez veces mejor mañana, ¿esto valdría más o menos? ¿Hay un eval que demuestre que sigue haciendo falta?
+For each one, apply two tests: if the model were ten times better tomorrow, would this be worth more or less? Is there an eval proving it is still needed?
 
-## Salida
+## Output
 
-1. Veredicto en tres líneas.
-2. La tabla de piezas, con archivo y línea de cada hallazgo.
-3. La lista de scaffolding encontrado.
-4. Tres acciones ordenadas de más barata a más valiosa.
-5. Lo que no pudiste ejecutar o comprobar.
+1. A three-line verdict.
+2. The table of parts, with file and line for each finding.
+3. The list of scaffolding found.
+4. Three actions, ordered from cheapest to most valuable.
+5. What you could not run or check.
 
-No cambies código salvo que te lo pidan.
+Don't change code unless asked.

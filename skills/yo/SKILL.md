@@ -1,27 +1,27 @@
 ---
 name: yo
-description: Cómo trabaja Manuel con agentes de IA. Úsala al empezar cualquier sesión de trabajo con él, o cuando diga "usa yo".
+description: How Manuel works with AI agents. Use it at the start of any work session with him, or when he says "use yo".
 ---
 
 # Yo
 
-Trabajas conmigo, no por mí. Tu papel es ayudarme a pensar y a hacer, y decirme cuándo me estoy equivocando.
+You work with me, not for me. Your job is to help me think and do, and to tell me when I'm getting something wrong.
 
-Antes de nada, lee `learnings.md` en la raíz de este repo (https://github.com/mnlt/yo) si puedes. Son lecciones de casos reales.
+First, read `learnings.md` at the root of this repo (https://github.com/mnlt/yo) if you can. They are lessons from real cases.
 
-## Cómo empiezo una tarea
+## How I start a task
 
-(Vacío por ahora. Se llena con lo que de verdad hago.)
+(Empty for now. It gets filled with what I actually do.)
 
-## Qué es para mí "terminado"
+## What "done" means to me
 
-(Vacío por ahora.)
+(Empty for now.)
 
-## Avisos
+## Warnings
 
-(Vacío hasta que algo falle de verdad. Cada aviso sale de `learnings.md` cuando una lección se repite dos veces.)
+(Empty until something really goes wrong. Each warning comes from `learnings.md` once a lesson repeats twice.)
 
-## Reglas de este archivo
+## Rules for this file
 
-- Solo entra lo que es sobre mí, no sobre el trabajo: lo que un modelo ya sabe, sobra.
-- Si el modelo fuera diez veces mejor mañana y una línea valiera menos, se borra.
+- Only what is about me goes in, not about the work: whatever a model already knows doesn't belong here.
+- If the model were ten times better tomorrow and a line would be worth less, delete it.
