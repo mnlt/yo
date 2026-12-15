@@ -89,8 +89,8 @@ and the receipt says one line about how many more there are there.
 
 Sections, in this order, and leave out any that is empty:
 
-- **VALIDATED**: `-` line for how it was before, `+` line for how it is now. A two-space indent for
-  things that stay the same. Only behaviours whose test passed both checks of step 5.
+- **VALIDATED**: `-` line for how it was before, `+` line for how it is now. An `=` line for
+  things that stay the same (no "same as before" note: the `=` already says it). Only behaviours whose test passed both checks of step 5.
 - **BUGS**: `✗` lines. What a user (or the owner reading the numbers) would see go wrong, with a
   concrete example.
 - **QUESTIONS**: `?` lines, impersonal ("X stops being counted. Is that intended?"). Behaviour
@@ -110,7 +110,7 @@ VALIDATED
   even if nobody ever looked at it.
 + Now it only counts when someone looks at it.
 
-  Switching tabs and coming back does not count another visit. (Same as before.)
+= Switching tabs and coming back does not count another visit.
 
 
 BUGS
