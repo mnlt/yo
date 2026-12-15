@@ -1,9 +1,9 @@
 ---
-name: change-receipt
+name: plain-diff
 description: Produce a plain-language receipt for a code change (a commit, a branch, a PR or uncommitted work) that a person who cannot read code can use to approve it. Use when asked to review, explain or sign off a change, or for a "receipt" or "recibo".
 ---
 
-# Change receipt
+# Plain diff
 
 The reader cannot read code. They approve a change by reading a short receipt shaped like a diff.
 Every line marked as validated must be backed by a test that fails when that behaviour is broken.
@@ -104,7 +104,7 @@ Sections, in this order, and leave out any that is empty:
 Example (Spanish reader):
 
 ```
-VALIDADO  (si alguien lo rompe, una prueba se pone en rojo)
+VALIDADO
 
 - Abrir la web en una pestaña de fondo contaba como visita,
   aunque nadie la mirara nunca.
