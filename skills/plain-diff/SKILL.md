@@ -101,46 +101,46 @@ Sections, in this order, and leave out any that is empty:
 - **RELIABILITY OF THIS RECEIPT**: how many deliberate breaks were made and how many the tests
   caught; whether a tool chose them or the reviewer did; how far the blind reviewer agreed.
 
-Example (Spanish reader):
+Example:
 
 ```
-VALIDADO
+VALIDATED
 
-- Abrir la web en una pestaña de fondo contaba como visita,
-  aunque nadie la mirara nunca.
-+ Ahora solo cuenta cuando alguien la mira.
+- Opening the site in a background tab counted as a visit,
+  even if nobody ever looked at it.
++ Now it only counts when someone looks at it.
 
-  Cambiar de pestaña y volver no cuenta otra visita. (Igual que antes.)
+  Switching tabs and coming back does not count another visit. (Same as before.)
 
 
 BUGS
 
-✗ Si alguien llega desde Reddit y después descarga desde el enlace
-  de tu newsletter, la descarga se apunta a Reddit, no a la newsletter.
+✗ If someone arrives from Reddit and then downloads from the link
+  in your newsletter, the download is credited to Reddit, not the newsletter.
 
 
-DUDAS
+QUESTIONS
 
-? Se deja de contar las pestañas que nadie mira. ¿Es lo que se quería?
-
-
-AVISOS
-
-! Los números de antes y después del 4 de diciembre no se pueden
-  comparar: ahora hay menos visitas falsas.
+? Tabs nobody looks at stop being counted. Is that intended?
 
 
-SIN COMPROBAR
+WARNINGS
 
-· La parte de la app del Mac. Solo se puede probar en un Mac.
+! Numbers from before and after December 4 cannot be compared:
+  there are fewer fake visits now.
 
 
-FIABILIDAD DE ESTE RECIBO
+UNVERIFIED
 
-  Un programa estropeó el código 33 veces a propósito, sin que yo
-  eligiera dónde. Las pruebas se dieron cuenta en 30.
-  Otro revisor leyó las pruebas sin ver este recibo y coincidió en
-  todo menos en un punto.
+· The Mac app part. It can only be tested on a Mac.
+
+
+RELIABILITY OF THIS RECEIPT
+
+  A program broke the code 33 times on purpose, without me choosing
+  where. The tests noticed 30 of them.
+  Another reviewer read the tests without seeing this receipt and
+  agreed on everything except one point.
 ```
 
 ## Rules
