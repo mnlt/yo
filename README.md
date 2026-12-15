@@ -16,6 +16,7 @@ Without Node: ask the agent to "clone github.com/mnlt/yo and copy its skills int
 
 - `skills/yo`: the core. Invoke it at the start.
 - `skills/harness-review`: reviews how an AI product is built.
+- `skills/change-receipt`: turns a code change into a plain-language receipt I can approve without reading code.
 - `learnings.md`: the record of failures.
 
 ## Routine
