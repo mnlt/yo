@@ -55,6 +55,9 @@ Anything not backed that way goes under another heading. Never the other way rou
    weaker, because the reviewer chose where to break.
    For each surviving break: either a sentence is missing (write it, or list the gap under
    UNVERIFIED), or the break changes nothing observable (say so in the technical notes).
+   Bug tests (step 5) fail on after by design: keep them out of the mutation run, which needs a
+   green suite.
+   If this step adds or strengthens sentences, run step 5 again for them.
    Check the tool really ran: a score of 0% or 100% on the first try is suspicious until you have
    seen one break get caught and one get through.
 
@@ -63,6 +66,8 @@ Anything not backed that way goes under another heading. Never the other way rou
    (b) list behaviours of the change no test covers. Compare: a test it describes differently from
    its sentence goes to UNVERIFIED. Every gap it names gets checked by running the code; a confirmed
    wrong behaviour is a BUG, a choice that might be intended is a QUESTION.
+   If you cannot launch another agent, prepare the blinded tests in a folder, say so in RELIABILITY,
+   and tell the person they can run that review in a fresh session.
 
 8. **Anything that cannot run here** (needs a Mac, a phone, a paid service, production data) goes
    under UNVERIFIED with the reason. Never guess it.
@@ -76,11 +81,18 @@ Write it in the person's language. Inside a code block, so it reads like a diff.
 no jargon: no function, file or parameter names, no tool names. If a technical word is
 unavoidable, explain it in the same sentence. Concise means short, not telegraphic.
 
+**It must fit on about one screen (40 lines at most).** The person reads it to decide, not to
+audit. So: merge related lines into one; only the most important things that stay the same (two or
+three); at most five lines per section, most important first; one example per bug. Everything else
+(the full list of sentences, each survivor, harness details) goes in the technical notes below,
+and the receipt says one line about how many more there are there.
+
 Sections, in this order, and leave out any that is empty:
 
 - **VALIDATED**: `-` line for how it was before, `+` line for how it is now. A two-space indent for
   things that stay the same. Only behaviours whose test passed both checks of step 5.
-- **BUGS**: `✗` lines. What a user would see go wrong, with a concrete example.
+- **BUGS**: `✗` lines. What a user (or the owner reading the numbers) would see go wrong, with a
+  concrete example.
 - **QUESTIONS**: `?` lines, impersonal ("X stops being counted. Is that intended?"). Behaviour
   changes the intent did not mention, and choices that could go either way.
 - **WARNINGS**: `!` lines. Consequences outside the code: numbers no longer comparable, data that
@@ -133,6 +145,9 @@ FIABILIDAD DE ESTE RECIBO
 
 ## Rules
 
+- A "stays the same" line that was only true before because the feature did not exist yet
+  ("nothing was counted, so test copies were not counted either") proves nothing: leave it out of
+  the receipt.
 - A `+` line without a test that failed before and passes after is not validated. Move it.
 - Do not soften a bug into a question to be polite. If it is wrong for a user, it is a bug.
 - Do not fix anything while writing the receipt. The receipt describes the change as it is.
